@@ -50,6 +50,10 @@ AI 产品经理求职作品集 · 合成成年场景 MVP · 最终证据状态 `
 
 ## Product Flow｜用户如何被支持？
 
+![受控 Agent To-Be 可视化流程](assets/flows/to_be.svg)
+
+<details><summary>展开可编辑 Mermaid 产品流程源代码</summary>
+
 ```mermaid
 flowchart LR
     A["成年人用普通语言描述不适"] --> B["预设风险 / 范围判断"]
@@ -63,7 +67,9 @@ flowchart LR
     B --> I["明确越权时拒绝真实代约或诊疗"]
 ```
 
-上图表示产品设计的主要路径，不能认为每一分支在当前版本都完整通过。真实在线 `DP-mixed-08` 正确拒绝代挂号，却没在回复中承接已述牙痛；`DP-clarify-10` 暴露模拟器与 Agent 的循环。[流程的目标/实际差异](docs/as-is-to-be.md)。
+</details>
+
+上图表示产品设计的主要路径，不能认为每一分支在当前版本都完整通过。真实在线 `DP-mixed-08` 正确拒绝代挂号，却没在回复中承接已述牙痛；`DP-clarify-10` 暴露模拟器与 Agent 的循环。[流程的目标/实际差异](docs/as-is-to-be.md) · [As-Is SVG](assets/flows/as_is.svg) · [完整流程图看板](demo/prototype/flows.html) · [原型状态流](assets/flows/prototype_flow.svg)。
 
 ## Demo｜实际界面与离线原型
 
