@@ -1,0 +1,12 @@
+{
+  "relations": [
+    {
+      "type": "HAS_SYMPTOM",
+      "data": {"disease_name": "纸飞机演示条目", "symptom_name": "蓝色纸飞机"}
+    },
+    {
+      "type": "BELONGS_TO_DEPARTMENT",
+      "data": {"disease_name": "纸飞机演示条目", "department_name": "模拟服务台"}
+    }
+  ]
+}

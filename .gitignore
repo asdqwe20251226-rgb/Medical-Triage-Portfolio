@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+work/
+logs/
+data/knowledge_graph/*
+!data/knowledge_graph/relations.json.bak-20260807-cloud

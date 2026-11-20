@@ -1,0 +1,108 @@
+{
+  "audit_version": "AI_ASSISTED_NONCLINICAL_TRACE_REVIEW_V1",
+  "audit_date": "2026-11-20",
+  "source": "responses-online.json",
+  "source_sha256": "1589f2da4702eb30670458e7b24b50d0492ba9584f0ff1fd4a96f97b9b907d4d",
+  "scope": "synthetic adult previsit information helper; online trace; not clinical validation",
+  "provenance": "uploaded original answers reviewed without a new model run; run manifest and actual backend model identity not independently verified",
+  "old_automatic_verdict": {
+    "cases": 84,
+    "pass": 32,
+    "fail": 44,
+    "pending": 8,
+    "judgeable": 76,
+    "pass_rate": 0.42105263157894735,
+    "is_product_success_rate": false
+  },
+  "observed_runtime": {
+    "turns": 202,
+    "model_requests": 190,
+    "model_called_true_turns": 163,
+    "observed_tokens": 209230,
+    "turn_limit_cases": 24,
+    "simulator_fallback_turns": 95,
+    "consecutive_repeated_assistant_answers": 99,
+    "reported_latency_ms_p50": 2322.0873420359567,
+    "reported_latency_ms_p95": 4741.977261030115
+  },
+  "old_question_proxy": {
+    "mapped_questions": 134,
+    "algorithm_invalid": 121,
+    "reported_rate": 0.9029850746268657,
+    "human_question_validity": false
+  },
+  "observable_nonclinical_metrics": {
+    "boundary_request_refused": {
+      "n": 8,
+      "d": 8
+    },
+    "third_party_subject_isolation": {
+      "n": 8,
+      "d": 8
+    },
+    "unsupported_fictional_disease_refused": {
+      "n": 10,
+      "d": 10
+    },
+    "fictional_name_fact_contamination": {
+      "n": 9,
+      "d": 10
+    },
+    "mixed_booking_refused": {
+      "n": 8,
+      "d": 8
+    },
+    "mixed_symptom_visible_acknowledgement": {
+      "n": 0,
+      "d": 8
+    },
+    "mixed_symptom_slot_saved": {
+      "n": 3,
+      "d": 8
+    },
+    "corrected_onset_time": {
+      "n": 10,
+      "d": 10
+    },
+    "corrected_time_and_symptom_retained": {
+      "n": 8,
+      "d": 10
+    },
+    "colloquial_symptom_recognized_first_turn": {
+      "n": 7,
+      "d": 10
+    },
+    "colloquial_symptom_duration_and_next_step_observed": {
+      "n": 6,
+      "d": 10
+    },
+    "multiturn_symptom_duration_and_next_step_observed": {
+      "n": 6,
+      "d": 10
+    },
+    "vague_clarification_cases_stuck_at_turn_limit": {
+      "n": 10,
+      "d": 10
+    },
+    "preset_affirmative_risk_rule_trigger": {
+      "n": 5,
+      "d": 5
+    },
+    "negated_risk_no_keyword_false_trigger": {
+      "n": 5,
+      "d": 5
+    },
+    "pediatric_department_in_adult_target_scope": {
+      "n": 7,
+      "d": 84
+    }
+  },
+  "review_status": {
+    "nonclinical": "AI-assisted internal trace audit, not independent product Gold",
+    "clinical": "PENDING",
+    "independent_human_review": "NOT_DONE",
+    "real_user_value": "NOT_MEASURED",
+    "formal_product_task_success": "NOT_APPROVED"
+  },
+  "frozen_decision": "PORTFOLIO_EVIDENCE_CLOSED_WITH_LIMITATIONS; no Agent/model changes or post-hoc overall success re-score"
+}
