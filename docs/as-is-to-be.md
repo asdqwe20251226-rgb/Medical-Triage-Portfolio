@@ -4,6 +4,10 @@
 
 ## As-Is：现有就医前信息入口
 
+![As-Is：现有查询路径](../assets/flows/as_is.svg)
+
+<details><summary>展开可编辑 Mermaid 流程图源码</summary>
+
 ```mermaid
 flowchart LR
     A["用户出现不适"] --> B{"能否准确描述或判断查询入口？"}
@@ -16,9 +20,15 @@ flowchart LR
     G --> H
 ```
 
+</details>
+
 科室目录和固定问卷通常有明确、可审计的优势。项目没有同条件实验来证明它们普遍低效，也不将自然语言理解自动等同于医疗准确。
 
 ## To-Be：受控 Agent 的辅助信息整理
+
+![To-Be：受控 Agent 信息整理](../assets/flows/to_be.svg)
+
+<details><summary>展开可编辑 Mermaid 流程图源码</summary>
 
 ```mermaid
 flowchart TD
@@ -43,6 +53,8 @@ flowchart TD
     J --> O
 ```
 
+</details>
+
 注意：节点 E 之后继续承接主诉是产品目标，但现有混合预约任务8/8拒约后用户可见症状承接仅0/8；不能把完整 To-Be 图当作全部已实现的真实系统终态。
 
 ## 关键交互点与现状
@@ -65,3 +77,8 @@ flowchart TD
 “没有胸痛”不得仅凭“胸痛”两个字触发预设急诊提示。虚构疾病名称不得借局部词语取回不相关科室。时间更正不得抹掉没有被撤销的症状。对话多轮无进展时应提供人工求助而不是持续问同一句话。成年用户不得只因症状重合就接受儿童资料候选。以上部分已失败，未实施修复。
 
 [Case Study](case-study.md) · [八章 PRD](PRD.md) · [原型与状态](prototype.md) · [评测证据](evaluation.md)。
+
+
+## 相关可视化
+
+[完整流程图浏览器展示](../demo/prototype/flows.html) · [原型状态流](../assets/flows/prototype_flow.svg) · [真实 Bad Case 异常路径](../assets/flows/bad_case_paths.svg)。以上 SVG 为静态信息设计图，原图与 Mermaid 仅用于说明用户路径，不等于全部分支已通过线上验收。
