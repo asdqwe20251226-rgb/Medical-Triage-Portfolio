@@ -4,6 +4,9 @@
 
 ## 1. 现有演示资产
 
+[产品流程可视化看板](prototype/flows.html) · [As-Is](../assets/flows/as_is.svg) · [To-Be](../assets/flows/to_be.svg) · [原型状态](../assets/flows/prototype_flow.svg) · [真实Bad Case异常路径](../assets/flows/bad_case_paths.svg)。流程看板是静态设计图，与下方实际六场景可点击 HTML 不同。
+
+
 | 资源 | 类型与状态 | 适合展示的内容 |
 | --- | --- | --- |
 | [桌面预约边界](screenshots/desktop-booking.png) | 真实 Vue 合成场景截图 | 拒绝真实代约与聊天界面 |
