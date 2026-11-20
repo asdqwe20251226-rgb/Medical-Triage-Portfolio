@@ -9,7 +9,7 @@
 - [x] 唯一现行 [八章PRD](PRD.md)：FR、用户故事、非目标、验收、来源和评测限制
 - [x] [As-Is / To-Be](as-is-to-be.md)：Mermaid 用户任务与风险分支
 - [x] [As-Built SDD](SDD.md)：真实Vue/FastAPI/EngineV3与文件关系的责任边界
-- [x] [原型说明](prototype.md) 与实际桌面、移动端截图及离线HTML原型
+- [x] [静态产品案例网页](../index.html)（不调用 Agent）、[原型说明](prototype.md)、实际桌面/移动端截图及离线HTML原型
 - [x] 完整在线答复支持的 [84条评测](evaluation.md)、[指标解释](metrics-explained.md)、[评测协议](evaluation-protocol.md)
 - [x] [逐例84条脱敏CSV](../evaluation/case-review.csv) 与 [冻结指标JSON](../evaluation/metrics.json)
 - [x] [代表性 Bad Cases](bad-cases.md) 和一个 [深度复盘](bad-case-deep-dive.md)
