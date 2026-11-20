@@ -22,7 +22,7 @@ AI 产品经理求职作品集 · 合成成年场景 MVP · 最终证据状态 `
 | 08 失败复盘 | [全部 Bad Cases](docs/bad-cases.md) · [DP-evidence-05 深度复盘](docs/bad-case-deep-dive.md) | 正确拒绝与错误事实可以同时出现；后续怎么验证 |
 | 09 交付状态 | [Release Manifest](docs/release-manifest.md) · [投递验收](docs/delivery-gate.md) | 已实现、未验证、未来方向及发布权限 |
 
-[最终冻结指标 JSON](evaluation/metrics.json) 为单一汇总数字来源；不将旧开发版本的指标堆在首页。
+[静态产品案例网页](index.html) 为可本地打开的展示版本（只展示产品故事，不调用 Agent）；[最终冻结指标 JSON](evaluation/metrics.json) 为单一汇总数字来源，不将旧开发版本的指标堆在首页。
 
 ## Problem｜用户在哪一步需要帮助？
 
