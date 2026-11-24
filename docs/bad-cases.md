@@ -1,7 +1,5 @@
 # 医疗导诊｜冻结84条在线评测的已知 Bad Cases
 
-本页的职责与 ReliableRetail 的 `bad_cases.md` 相同：为面试官提供对已有证据的公开、脱敏、可解释的失败清单。最深的一条案例单独写在 [DP-evidence-05深度复盘](bad-case-deep-dive.md)，不再为每一个旧版本创建单独 Bad Case 文档。
-
 ## 审查原则
 
 2026-11-20，使用上传的完整 `responses-online.json` 审查84条在线合成任务。原动态自动 verdict 32 PASS/44 FAIL/8 PENDING 保持不变。新的非临床观察不改变原评分，也不能等同独立双人 Gold 或医学审核。
