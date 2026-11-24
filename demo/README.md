@@ -4,6 +4,8 @@
 
 ## 1. 现有演示资产
 
+主展示场景：口语不适、补充时间、更正时间、查看事实摘要。录屏完成后将实际结果与可点击原型并列展示；预约和预设风险作为次级异常分支。
+
 [产品流程可视化看板](prototype/flows.html) · [As-Is](../assets/flows/as_is.svg) · [To-Be](../assets/flows/to_be.svg) · [原型状态](../assets/flows/prototype_flow.svg) · [真实Bad Case异常路径](../assets/flows/bad_case_paths.svg)。流程看板是静态设计图，与下方实际六场景可点击 HTML 不同。
 
 

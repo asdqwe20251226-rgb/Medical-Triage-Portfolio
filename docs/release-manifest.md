@@ -41,4 +41,8 @@
 
 ## 证据清单
 
-[完整Case Study](case-study.md) · [八章PRD](PRD.md) · [As-Built SDD](SDD.md) · [在线审查](evaluation.md) · [指标字典](metrics-explained.md) · [协议](evaluation-protocol.md) · [84条案例](../evaluation/cases.jsonl) · [逐例CSV](../evaluation/case-review.csv) · [冻结JSON](../evaluation/metrics.json) · [Bad Cases](bad-cases.md) · [作品集验收](delivery-gate.md)。
+[完整Case Study](case-study.md) · [产品PRD](PRD.md) · [As-Built SDD](SDD.md) · [在线审查](evaluation.md) · [指标字典](metrics-explained.md) · [协议](evaluation-protocol.md) · [84条案例](../evaluation/cases.jsonl) · [逐例CSV](../evaluation/case-review.csv) · [冻结JSON](../evaluation/metrics.json) · [Bad Cases](bad-cases.md) · [作品集验收](delivery-gate.md)。
+
+## 2026-11-24 展示文档更新
+
+首页、案例网页、需求研究、PRD追溯矩阵、交互说明及交付清单已整理。V3运行代码、84条锁定任务和评测汇总保持冻结。真实视频、公开访问与独立审核待完成。

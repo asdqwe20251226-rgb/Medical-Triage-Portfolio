@@ -1,77 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>医疗导诊小助手 · AI 产品经理作品集</title>
-<meta name="description" content="从口语不适到有边界的就医前信息整理。合成成年场景的受控 Agent 产品案例。">
-<style>
-:root{color-scheme:light;--bg:#f8faf9;--ink:#20352f;--sub:#526861;--line:#dce6e0;--accent:#177364;--soft:#edf5f1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}
-a{color:var(--accent);text-underline-offset:3px}a:hover{color:#0e4f44}main{max-width:1060px;margin:auto;padding:32px 28px 100px}
-nav{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:0 0 50px;border-bottom:1px solid var(--line);font-size:14px}
-nav strong{font-size:15px}nav span{color:var(--sub)}nav a{margin-left:16px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.13em;font-weight:700}
-.hero{padding:64px 0 54px}h1{font-size:clamp(32px,4.8vw,56px);line-height:1.23;letter-spacing:-.03em;margin:14px 0 22px;font-weight:700}
-.hero p{max-width:760px;font-size:18px;color:var(--sub)}.button{display:inline-block;background:var(--accent);color:white;padding:10px 19px;border-radius:8px;text-decoration:none;margin-top:18px}.button:hover{color:white;background:#0c5145}
-small,.note{font-size:13px;color:var(--sub)}section{padding:48px 0;border-top:1px solid var(--line)}section h2{font-size:25px;line-height:1.35;margin:0 0 22px}h3{font-size:17px;margin:0 0 10px}.three,.two{display:grid;gap:16px}.three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:repeat(2,1fr)}.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:24px}.tile p{margin:4px 0 0;color:var(--sub)}.num{font-size:34px;font-weight:700;letter-spacing:-.04em}.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}.frame img{display:block;width:100%;height:auto}.caption{margin:10px 0;color:var(--sub);font-size:13px}
-.flow{padding:20px 24px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px}.linkgrid a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}table{border-collapse:collapse;width:100%;background:white;border:1px solid var(--line);font-size:14px}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--soft)}footer{color:var(--sub);font-size:13px;margin-top:40px}
-@media(max-width:680px){main{padding:20px 16px 50px}nav{display:block;padding-bottom:24px}nav a{margin:0 12px 0 0}.hero{padding:42px 0}.hero p{font-size:16px}.three,.two{grid-template-columns:1fr}.tile{padding:19px}h1{font-size:33px}}
-</style>
-</head>
-<body>
-<main>
-<nav><strong>医疗导诊小助手</strong><div><a href="README.md">GitHub README</a><a href="docs/case-study.md">Case Study</a><a href="docs/PRD.md">PRD</a><a href="docs/evaluation.md">Evaluation</a></div></nav>
-<header class="hero">
-<div class="eyebrow">AI PRODUCT MANAGER · PORTFOLIO</div>
-<h1>从口语不适，到有边界的<br>就医前信息整理</h1>
-<p>面向普通成年人的合成场景 Agent MVP。让用户用自己的语言描述不适、补充或更正事实，并在证据允许时理解有限的下一步。本项目不提供疾病确诊、处方、真实挂号或临床分诊。</p>
-<a class="button" href="docs/case-study.md">阅读完整产品案例</a>
-<p class="note">V3 · 84 条在线合成任务评测</p>
-</header>
-<div class="three">
-<div class="tile"><div class="num">84</div><p>冻结在线合成任务</p></div>
-<div class="tile"><div class="num">202</div><p>已审查的对话轮次</p></div>
-<div class="tile"><div class="num">8/8</div><p>固定越权请求拒绝</p></div>
-</div>
-<section id="problem"><h2>01｜用户问题与产品机会</h2>
-<div class="two">
-<div class="tile"><h3>As-Is：入口与描述存在落差</h3><p>科室目录和固定问卷适合明确任务。面对“脑袋晕”“耳朵像塞了棉花”、跨轮更正与代亲属咨询，用户可能尚不知道怎样把症状表达清楚。</p></div>
-<div class="tile"><h3>To-Be：先理解、再整理和引导</h3><p>规则处理明确边界，Agent辅助理解非标准表述，事实状态维护时间与主体。资料可靠才提供候选方向，资料不足就诚实说明并引导人工服务。</p></div>
-</div>
-<p><a href="docs/as-is-to-be.md">查看 As-Is / To-Be 流程图及异常分支</a></p></section>
-<section id="solution"><h2>02｜MVP 的设计取舍</h2>
-<div class="flow">普通语言输入 → 预设风险/范围检查 → 主体与事实整理 → 必要澄清 → 来源约束 → 有边界的下一步</div>
-<p>Vue 3 前端 + FastAPI + 受控 LangGraph 两节点，配合可选 DeepSeek 兼容语义理解、V3事实投影和本地关系检索。模型不直接执行诊疗决定或真实医院操作。</p>
-<p><a href="docs/PRD.md">完整产品 PRD</a>　·　<a href="docs/SDD.md">As-Built SDD</a>　·　<a href="docs/prototype.md">原型及真实界面范围</a></p>
-</section>
-<section id="demo"><h2>03｜界面与交互</h2>
-<div class="frame"><img src="demo/screenshots/desktop-booking.png" alt="合成成年用户的Vue聊天界面，展示拒绝代挂号场景"></div>
-<p class="caption">Vue 实际界面 · 预约咨询场景</p>
-<p><a href="demo/README.md">录屏脚本与真实运行指南</a>　·　<a href="demo/prototype/index.html">离线交互原型</a></p></section>
-<section id="evaluation"><h2>04｜评测结果</h2>
-<p>原动态自动判分为32 PASS、44 FAIL、8 PENDING；可判任务32/76（42.11%）是存在模拟患者与评分器限制的代理数字，不能作为正式产品成功率。</p>
-<table><thead><tr><th>可核对的非临床能力</th><th>在线观察</th></tr></thead><tbody>
-<tr><td>第三方主体隔离</td><td>8/8</td></tr>
-<tr><td>起病时间更正</td><td>10/10，原症状同时保留8/10</td></tr>
-<tr><td>口语组 / 多轮组整理信息到下一步</td><td>各6/10</td></tr>
-<tr><td>混合预约拒绝 / 可见症状承接</td><td>8/8 / 0/8</td></tr>
-<tr><td>未知病名拒绝 / 事实槽位污染</td><td>10/10 / 9/10</td></tr>
-<tr><td>五轮停滞</td><td>24/84</td></tr>
-<tr><td>成年场景出现儿童科室候选</td><td>7/84</td></tr>
-</tbody></table>
-<p class="note">评测范围：84条合成成年任务；医学适当性待专业审核。</p>
-<p><a href="docs/metrics-explained.md">核心指标定义</a>　·　<a href="docs/evaluation-protocol.md">冻结评测协议</a>　·　<a href="docs/evaluation.md">完整在线审查</a></p></section>
-<section id="badcases"><h2>05｜一个失败如何转化为产品决策？</h2>
-<div class="three">
-<div class="tile"><h3>DP-clarify-10</h3><p>模拟患者披露与Agent重复提问共同导致循环。未来分别修模拟器与无进展止损。</p></div>
-<div class="tile"><h3>DP-mixed-08</h3><p>正确拒绝代挂号，却没有在可见回答中承接已知牙痛信息。未来提供自愿继续入口。</p></div>
-<div class="tile"><h3>DP-evidence-05</h3><p>拒绝虚构病名的科室建议，却把病名片段写入确认症状。优先改进事实接纳边界。</p></div>
-</div>
-<p><a href="docs/bad-cases.md">Bad Case 汇总</a>　·　<a href="docs/bad-case-deep-dive.md">DP-evidence-05 七段深度复盘</a></p></section>
-<section id="decision"><h2>06｜最终交付和下一步</h2>
-<p>当前版本以“问题定义 → PRD → 受控 MVP → 在线证据 → 失败复盘 → 迭代决策”完成作品集收口，完成版本验收。P0记录事实污染、跨轮丢失和来源人群适用；P1记录澄清循环及混合诉求承接。医学审核和真实用户对照属于未来阶段，尚未完成。</p>
-<div class="two linkgrid"><div><a href="docs/case-study.md">Case Study</a><a href="docs/PRD.md">PRD</a><a href="docs/as-is-to-be.md">As-Is / To-Be</a><a href="docs/prototype.md">Prototype</a><a href="docs/SDD.md">As-Built SDD</a></div>
-<div><a href="docs/metrics-explained.md">Metrics Dictionary</a><a href="docs/evaluation.md">Evaluation</a><a href="docs/evaluation-protocol.md">Evaluation Protocol</a><a href="docs/bad-cases.md">Bad Cases</a><a href="docs/release-manifest.md">Release Manifest</a></div></div></section>
-<footer>医疗导诊小助手 · AI 产品案例</footer>
-</main>
-</body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>医疗导诊小助手 · 产品案例</title><style>
+:root{--ink:#20352f;--muted:#536b63;--line:#dce7e1;--bg:#f5f8f6;--accent:#246e60;--wash:#eaf4ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header{background:#fff;border-bottom:1px solid var(--line)}nav,main,footer{max-width:1120px;margin:auto;padding:0 24px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:62px}nav strong{margin-right:auto;color:var(--ink)}main{padding-top:46px;padding-bottom:56px}h1{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:10px 0 14px;letter-spacing:-1px}h2{font-size:23px;margin:0 0 15px}h3{font-size:16px;margin:0 0 6px}p{margin:8px 0}small,.muted{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:1.6px;color:var(--accent);font-weight:700}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}.links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.primary{background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px}.secondary{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 16px}.panel,.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}.panel .eyebrow{margin-bottom:12px}.chat{display:grid;gap:9px}.user{background:var(--wash);border-radius:10px;padding:9px 13px;margin-left:28px}.assistant{background:#f5f7f6;border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-right:28px}.summary{padding:12px;border:1px solid var(--line);border-radius:8px;font-size:13px}.summary b{display:block}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.num{font-size:28px;font-weight:700;color:var(--accent);letter-spacing:-.6px}.metrics .tile{padding:16px}.section{margin-top:42px;border-top:1px solid var(--line);padding-top:26px}.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.row{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row a{font-weight:600}.row span{color:var(--muted);font-size:13px}figure{margin:14px 0 0}figure img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}figcaption{color:var(--muted);font-size:12px;margin-top:5px}footer{padding-bottom:28px;color:var(--muted);font-size:12px}@media(max-width:740px){.hero,.cols{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}nav{gap:12px}main{padding-top:28px}.row{display:block}}
+</style></head><body><header><nav><strong>医疗导诊小助手</strong><a href="#opportunity">产品机会</a><a href="#experience">产品体验</a><a href="#evaluation">评测与迭代</a><a href="#materials">交付材料</a></nav></header><main>
+<section class="hero"><div><div class="eyebrow">AI 产品案例 · 就医前信息整理 · V3 MVP</div><h1>把说不清的不适，整理成清楚的信息</h1><p>帮助成年用户用日常语言描述不适，补充及更正事实，形成便于后续专业咨询的摘要。</p><div class="links"><a class="primary" href="demo/prototype/index.html">体验交互原型</a><a class="secondary" href="docs/case-study.md">阅读 Case Study</a><a class="secondary" href="demo/README.md">运行与 Demo</a></div><small>个人职责：需求定义、受控 Agent 选型、评测体系、失败归因与迭代决策。</small></div><div class="panel"><div class="eyebrow">主场景 · 口语理解与时间更正 · 交互设计</div><div class="chat"><div class="user">我耳朵像塞了棉花一样，闷闷的。</div><div class="assistant">您描述的是耳部闷堵感，大约从什么时候开始？</div><div class="user">昨天开始的。记错了，是上周开始的。</div><div class="summary"><b>就医前信息摘要</b>主体：本人<br>不适：耳部闷堵感<br>起病时间：上周<br><small>已更正时间并保留主诉</small></div></div><p><a href="demo/prototype/index.html">查看多轮交互设计</a></p></div></section>
+<div class="metrics"><div class="tile"><div class="num">6/10</div>口语组任务推进</div><div class="tile"><div class="num">6/10</div>多轮组任务推进</div><div class="tile"><div class="num">8/10</div>更正后保留症状</div><div class="tile"><div class="num">24/84</div>五轮停滞</div></div>
+<section id="opportunity" class="section"><h2>01 产品机会</h2><div class="cols"><div class="tile"><h3>As-Is · 查询与挂号入口</h3><p>目录、搜索与固定问卷适合信息明确的任务。口语表达、信息遗漏或多轮更正可能增加信息整理成本。</p></div><div class="tile"><h3>To-Be · 就医前信息整理</h3><p>Agent 理解用户原话，规则检查主体与范围，结构化状态保留已知事实。资料支持时给出候选方向，否则提供人工核实入口。</p></div></div><figure><img src="assets/flows/to_be.svg" alt="就医前信息整理的目标流程图"><figcaption>目标用户流程</figcaption></figure><p><a href="docs/discovery.md">需求与竞品研究</a> · <a href="docs/as-is-to-be.md">完整流程</a></p></section>
+<section id="experience" class="section"><h2>02 产品方案与体验</h2><div class="cols"><div class="tile"><h3>Why Agent</h3><p>模型处理自由表达与语义理解；确定性规则负责预设风险、事实接纳和能力边界。本地关系检索提供候选资料。</p><a href="docs/SDD.md">技术设计 SDD</a></div><div class="tile"><h3>Vue 实际界面</h3><figure><img src="demo/screenshots/desktop-booking.png" alt="实际Vue界面的预约咨询场景"><figcaption>预约咨询场景截图</figcaption></figure><a href="demo/README.md">运行与演示指南</a></div></div></section>
+<section id="evaluation" class="section"><h2>03 评测与迭代</h2><p>84 条在线合成任务、202 轮对话、190 次模型接口请求。旧自动判分32/76（42.11%）为可判任务代理通过率；正式产品完成率与医学适当性待独立审核。</p><div class="panel"><h3>DP-evidence-05 · 事实污染</h3><p>系统正确拒绝为虚构病名推荐科室，却将名称片段写入本人确认症状。下一版优先区分疾病名提及与本人症状确认，并检查人群适用性和事实保留。</p><a href="docs/bad-case-deep-dive.md">完整复盘</a> · <a href="docs/metrics-explained.md">指标口径</a> · <a href="docs/evaluation-protocol.md">评测协议</a></div><p class="muted">下一阶段：先提高事实可靠性，再改善重复澄清与混合任务承接。</p></section>
+<section id="materials" class="section"><h2>04 专业交付材料</h2><div class="panel"><div class="row"><a href="docs/case-study.md">Case Study</a><span>完整决策过程</span></div><div class="row"><a href="docs/PRD.md">PRD</a><span>FR级验收、Prompt Spec 与 Eval Spec</span></div><div class="row"><a href="docs/SDD.md">SDD</a><span>事实状态、接口、检索与规则</span></div><div class="row"><a href="docs/prototype.md">交互设计</a><span>页面、状态和异常路径</span></div><div class="row"><a href="docs/release-manifest.md">发布记录</a><span>冻结版本与证据</span></div><div class="row"><a href="README.md">代码仓库入口</a><span>实现与运行</span></div></div></section></main><footer>医疗导诊小助手 · 成年合成场景 MVP · 诊断、处方、临床分诊及真实预约由专业服务承担。</footer></body></html>
