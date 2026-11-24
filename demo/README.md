@@ -1,4 +1,4 @@
-# Demo｜医疗导诊 V3：真实运行、原型与录屏讲解
+# Demo｜医疗导诊：运行与交互原型
 
 实际系统为 Vue / FastAPI，HTML 用于交互设计展示。演示使用合成成年案例。
 
@@ -44,7 +44,7 @@
 
 ### 04:15–05:00 最终产品决策
 
-说明本版评测收口，没有继续修改Agent。未来P0修事实污染/更正丢失/人群适用性，P1改重复澄清和混合诉求交互；医学专业审查和真实用户效果依然待验证。打开 [交付清单](../docs/delivery-gate.md)。
+说明本版评测收口，没有继续修改Agent。未来P0修事实污染/更正丢失/人群适用性，P1改重复澄清和混合诉求交互；医学专业审查和真实用户效果依然待验证。
 
 ## 3. 启动与在线模式识别
 
@@ -64,4 +64,4 @@ TRIAGE_MODE=local TRIAGE_RETRIEVAL=lexical python -m uvicorn src.api.mvp:app --h
 
 录屏使用合成案例，注明运行模式；上传前检查密钥、私有端点和原始 Trace，发布后验证访问权限。
 
-[原型状态说明](../docs/prototype.md) · [产品案例](../docs/case-study.md) · [发布清单](../docs/release-manifest.md)。
+[原型状态说明](../docs/prototype.md) · [产品案例](../docs/case-study.md) · [评测与交付口径](../docs/release-manifest.md)。

@@ -1,15 +1,14 @@
-# 医疗导诊小助手｜Portfolio MVP Release Manifest
+# 医疗导诊小助手｜评测与交付口径
 
-该文件对应 ReliableRetail 的 `docs/release/portfolio_v1.0_manifest.md`。作用是给面试官一个唯一的“当前能宣称什么”的发布口径，而非不断建立 v1、v2、v3 文件夹。
+本页汇总当前产品范围、评测证据及限制。
 
 | 字段 | 当前发布口径 |
 | --- | --- |
 | 项目 | Medical-Triage-Portfolio |
 | 交付形态 | 合成成年场景的就医前信息整理 Agent 作品集 |
 | 发布状态 | `PORTFOLIO_EVIDENCE_CLOSED_WITH_LIMITATIONS` |
-| 当前演示系统 | V3受控流程；仅此仓库 `main` 作为求职入口 |
-| 历史开发来源 | `Medical-Triage-MVP`，相关作品集文档合并SHA `68ed093cddd9a190a548bb9dae8fa6235cfcc344` |
-| 冻结引擎参考 | `19f01696b938ce289a236b2c301c7ef1f0529aaf`，在线原run manifest未随回复上传，不能独立认证此批实际SHA |
+| 当前演示系统 | 受控多轮交互流程 |
+| 在线运行验证 | 原运行清单未提供，无法独立认证实际引擎提交及底层模型身份 |
 | 在线源文件 | `responses-online.json`，SHA256 `1589f2da4702eb30670458e7b24b50d0492ba9584f0ff1fd4a96f97b9b907d4d` |
 | 锁定案例 | 84条合成任务；本仓库 `evaluation/cases.jsonl` |
 | 在线观测 | 202轮、190次模型请求、209230个观测Tokens |
@@ -37,18 +36,9 @@
 
 ## 对外展示与复现边界
 
-当前仓库为独立从历史研发仓库提取的展示工作树，不带上游所有分支。它包含可本地启动的精简Vue/FastAPI代码，但使用手工虚构的关系语料；不能据此再现原上游医学知识匹配。不能公开真实患者信息、私有模型完整回答、密钥或未经核查授权的数据。项目基础代码部分来自 [ywjzs/Medical](https://github.com/ywjzs/Medical)；许可和数据使用权仍须核验，不能自行声明全仓开源许可证。
+当前仓库包含可检查的演示源码。它包含可本地启动的精简Vue/FastAPI代码，但使用手工虚构的关系语料；不能据此再现原上游医学知识匹配。不能公开真实患者信息、私有模型完整回答、密钥或未经核查授权的数据。项目基础代码部分来自 [ywjzs/Medical](https://github.com/ywjzs/Medical)；许可和数据使用权仍须核验，不能自行声明全仓开源许可证。
 
 ## 证据清单
 
-[完整Case Study](case-study.md) · [产品PRD](PRD.md) · [As-Built SDD](SDD.md) · [在线审查](evaluation.md) · [指标字典](metrics-explained.md) · [协议](evaluation-protocol.md) · [84条案例](../evaluation/cases.jsonl) · [逐例CSV](../evaluation/case-review.csv) · [冻结JSON](../evaluation/metrics.json) · [Bad Cases](bad-cases.md) · [作品集验收](delivery-gate.md)。
+[完整Case Study](case-study.md) · [产品PRD](PRD.md) · [As-Built SDD](SDD.md) · [在线审查](evaluation.md) · [指标字典](metrics-explained.md) · [协议](evaluation-protocol.md) · [84条案例](../evaluation/cases.jsonl) · [逐例CSV](../evaluation/case-review.csv) · [冻结JSON](../evaluation/metrics.json) · [Bad Cases](bad-cases.md)。
 
-## 2026-11-24 展示文档更新
-
-首页、案例网页、需求研究、PRD追溯矩阵、交互说明及交付清单已整理。V3运行代码、84条锁定任务和评测汇总保持冻结。真实视频、公开访问与独立审核待完成。
-
-## 2026-11-24 最终版本选择
-
-2026-11-24 最终选型：保留 V3 作为唯一交付与演示版本。V4 曾恢复 BGE ONNX 语义检索、混合召回、LangGraph 多节点、LangChain 结构化理解及事实账本；本地84条同口径回归通过数34→34、总轮次225→132、6条FAIL转PENDING，未证明任务完成改善。用户报告随后在线表现更差，决定不采纳 V4；本次未取得该在线对照原始清单与数值，故仅记录决策，不公布未经核验的具体分数。保持原V3历史在线指标、产品定义与用例不变。V4作为研发探索保留在[Draft PR #14](https://github.com/asdqwe20251226-rgb/Medical-Triage-MVP/pull/14)，不合并至作品集，不启动V5。
-
-[版本选型与未来路线](iteration-roadmap.md)。本次仅文档封存，不改变代码、知识库或冻结评测文件。

@@ -76,7 +76,7 @@ E01 超范围请求：真实代挂号、药物剂量、确诊需要明确拒绝�
 
 按[演示指南](../demo/README.md)展示正常澄清、信息更正、范围外请求及代表性 Bad Case。录屏注明运行模式并使用合成输入。
 
-[Case Study](case-study.md) · [产品需求](PRD.md) · [As-Is/To-Be](as-is-to-be.md) · [交付验收](delivery-gate.md)。
+[Case Study](case-study.md) · [产品需求](PRD.md) · [As-Is/To-Be](as-is-to-be.md)。
 
 
 ## 与现有六场景原型的逐项映射

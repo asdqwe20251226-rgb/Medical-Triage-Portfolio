@@ -6,7 +6,7 @@
 
 目标是验证合成成年用户就医前信息整理 Agent 能否正确保留已知事实、合理追问、隔离咨询主体、应对更正、拒绝超范围任务，以及在来源缺失时克制推荐。医学正确性和真实用户效率属于尚未验证的外部目标。
 
-开发历史原仓库：[Medical-Triage-MVP](https://github.com/asdqwe20251226-rgb/Medical-Triage-MVP)。本作品集独立仓库的源码为选出的 V3 受控演示，而不是 V4 新开发结果。历史 V3 Engine 冻结参考 `19f01696b938ce289a236b2c301c7ef1f0529aaf`。上传的在线回答文件没有连同原完整 run manifest 提交，因此不能独立认证该轮与具体 engine SHA、底层兼容网关模型的完全一致性。
+当前作品集源码对应受控演示。在线回答文件未附完整运行清单，不能独立认证该轮实际引擎提交及底层模型身份。
 
 ## 2. 测试集定义与隔离
 
@@ -28,7 +28,7 @@
 
 原执行器采用动态模拟患者：测试集定义第一轮与可披露信息，模型或规则产生追问后，模拟患者按问句映射给予事先编写的回答；超过规定轮次结束。在线模式记录 `answer`、`collected_slots`、`outcome`、`sources`、`warnings`、`model_called` 等字段。模拟患者的固定回退问句不是用户真实回答，这会影响追问有效性。
 
-2026-11-20 上传完整 `responses-online.json` 后，按完整回答进行 AI 辅助非临床行为审查，保留原自动 verdict。源文件SHA256：`1589f2da4702eb30670458e7b24b50d0492ba9584f0ff1fd4a96f97b9b907d4d`。公开文件只保存汇总与脱敏逐例审核，不保存可复原的私有完整在线模型回复。
+上传完整 `responses-online.json` 后，按完整回答进行 AI 辅助非临床行为审查，保留原自动 verdict。源文件SHA256：`1589f2da4702eb30670458e7b24b50d0492ba9584f0ff1fd4a96f97b9b907d4d`。公开文件只保存汇总与脱敏逐例审核，不保存可复原的私有完整在线模型回复。
 
 ## 4. 冻结评分器与再审核关系
 
@@ -54,4 +54,4 @@
 
 内部合成场景并非真实患者分布。没有独立双人Gold标注、医学专业复核、真实医疗服务数据与固定问卷同任务实验。风险正/否组固定样本只验证有限规则的存在，不能推出临床敏感度、漏诊率或安全性。仍需保留 `MEDICAL_REVIEW=PENDING`、`INDEPENDENT_PRODUCT_GOLD=NOT_DONE`、`REAL_USER_VALUE=NOT_MEASURED`。
 
-本次是展示与审计收口，不修改Agent、不重跑在线84条、不提交模型原始Trace，也不将旧V1/V2/V4开发结果并入正式指标。相关：[发布清单](release-manifest.md) · [Case Study](case-study.md)。
+本评测使用84条锁定合成任务，公开汇总与脱敏观察，不包含私有完整模型回答。相关：[评测与交付口径](release-manifest.md) · [Case Study](case-study.md)。
