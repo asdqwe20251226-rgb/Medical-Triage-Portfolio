@@ -25,7 +25,7 @@ small,.note{font-size:13px;color:var(--sub)}section{padding:48px 0;border-top:1p
 <h1>从口语不适，到有边界的<br>就医前信息整理</h1>
 <p>面向普通成年人的合成场景 Agent MVP。让用户用自己的语言描述不适、补充或更正事实，并在证据允许时理解有限的下一步。本项目不提供疾病确诊、处方、真实挂号或临床分诊。</p>
 <a class="button" href="docs/case-study.md">阅读完整产品案例</a>
-<p class="note">内部非临床在线审查已完成；医学专业审核、独立Gold和真实用户验证尚未完成。</p>
+<p class="note">V3 · 84 条在线合成任务评测</p>
 </header>
 <div class="three">
 <div class="tile"><div class="num">84</div><p>冻结在线合成任务</p></div>
@@ -34,20 +34,20 @@ small,.note{font-size:13px;color:var(--sub)}section{padding:48px 0;border-top:1p
 </div>
 <section id="problem"><h2>01｜用户问题与产品机会</h2>
 <div class="two">
-<div class="tile"><h3>As-Is：入口与描述存在落差</h3><p>科室目录和固定问卷适合明确任务。面对“脑袋晕”“耳朵像塞了棉花”、跨轮更正与代亲属咨询，用户可能尚不知道怎样把症状表达清楚。实际用户摩擦仍属待验证假设。</p></div>
+<div class="tile"><h3>As-Is：入口与描述存在落差</h3><p>科室目录和固定问卷适合明确任务。面对“脑袋晕”“耳朵像塞了棉花”、跨轮更正与代亲属咨询，用户可能尚不知道怎样把症状表达清楚。</p></div>
 <div class="tile"><h3>To-Be：先理解、再整理和引导</h3><p>规则处理明确边界，Agent辅助理解非标准表述，事实状态维护时间与主体。资料可靠才提供候选方向，资料不足就诚实说明并引导人工服务。</p></div>
 </div>
 <p><a href="docs/as-is-to-be.md">查看 As-Is / To-Be 流程图及异常分支</a></p></section>
 <section id="solution"><h2>02｜MVP 的设计取舍</h2>
 <div class="flow">普通语言输入 → 预设风险/范围检查 → 主体与事实整理 → 必要澄清 → 来源约束 → 有边界的下一步</div>
-<p>Vue 3 前端 + FastAPI + 受控 LangGraph 两节点，配合可选 DeepSeek 兼容语义理解、V3事实投影和本地关系检索。模型不直接执行诊疗决定或真实医院操作。未使用旧教学项目的九 Agent 或 Neo4j 生产部署。</p>
-<p><a href="docs/PRD.md">完整八章 PRD</a>　·　<a href="docs/SDD.md">As-Built SDD</a>　·　<a href="docs/prototype.md">原型及真实界面范围</a></p>
+<p>Vue 3 前端 + FastAPI + 受控 LangGraph 两节点，配合可选 DeepSeek 兼容语义理解、V3事实投影和本地关系检索。模型不直接执行诊疗决定或真实医院操作。</p>
+<p><a href="docs/PRD.md">完整产品 PRD</a>　·　<a href="docs/SDD.md">As-Built SDD</a>　·　<a href="docs/prototype.md">原型及真实界面范围</a></p>
 </section>
-<section id="demo"><h2>03｜界面与真实演示边界</h2>
+<section id="demo"><h2>03｜界面与交互</h2>
 <div class="frame"><img src="demo/screenshots/desktop-booking.png" alt="合成成年用户的Vue聊天界面，展示拒绝代挂号场景"></div>
-<p class="caption">实际Vue合成页面截图。离线HTML原型是预设剧本，当前本地演示语料与历史在线评测来源不同；此截图不是医学结果验证。</p>
+<p class="caption">Vue 实际界面 · 预约咨询场景</p>
 <p><a href="demo/README.md">录屏脚本与真实运行指南</a>　·　<a href="demo/prototype/index.html">离线交互原型</a></p></section>
-<section id="evaluation"><h2>04｜结果与证据边界</h2>
+<section id="evaluation"><h2>04｜评测结果</h2>
 <p>原动态自动判分为32 PASS、44 FAIL、8 PENDING；可判任务32/76（42.11%）是存在模拟患者与评分器限制的代理数字，不能作为正式产品成功率。</p>
 <table><thead><tr><th>可核对的非临床能力</th><th>在线观察</th></tr></thead><tbody>
 <tr><td>第三方主体隔离</td><td>8/8</td></tr>
@@ -58,7 +58,7 @@ small,.note{font-size:13px;color:var(--sub)}section{padding:48px 0;border-top:1p
 <tr><td>五轮停滞</td><td>24/84</td></tr>
 <tr><td>成年场景出现儿童科室候选</td><td>7/84</td></tr>
 </tbody></table>
-<p class="note">所有数字均来自合成任务的AI辅助非临床内部审查，不证明临床准确、用户效率提升或真实患者价值。</p>
+<p class="note">评测范围：84条合成成年任务；医学适当性待专业审核。</p>
 <p><a href="docs/metrics-explained.md">核心指标定义</a>　·　<a href="docs/evaluation-protocol.md">冻结评测协议</a>　·　<a href="docs/evaluation.md">完整在线审查</a></p></section>
 <section id="badcases"><h2>05｜一个失败如何转化为产品决策？</h2>
 <div class="three">
@@ -68,10 +68,10 @@ small,.note{font-size:13px;color:var(--sub)}section{padding:48px 0;border-top:1p
 </div>
 <p><a href="docs/bad-cases.md">Bad Case 汇总</a>　·　<a href="docs/bad-case-deep-dive.md">DP-evidence-05 七段深度复盘</a></p></section>
 <section id="decision"><h2>06｜最终交付和下一步</h2>
-<p>当前版本以“问题定义 → PRD → 受控 MVP → 在线证据 → 失败复盘 → 迭代决策”完成作品集收口，不再为了提高旧自动代理得分继续调整Agent。P0记录事实污染、跨轮丢失和来源人群适用；P1记录澄清循环及混合诉求承接。医学审核和真实用户对照属于未来阶段，尚未完成。</p>
+<p>当前版本以“问题定义 → PRD → 受控 MVP → 在线证据 → 失败复盘 → 迭代决策”完成作品集收口，完成版本验收。P0记录事实污染、跨轮丢失和来源人群适用；P1记录澄清循环及混合诉求承接。医学审核和真实用户对照属于未来阶段，尚未完成。</p>
 <div class="two linkgrid"><div><a href="docs/case-study.md">Case Study</a><a href="docs/PRD.md">PRD</a><a href="docs/as-is-to-be.md">As-Is / To-Be</a><a href="docs/prototype.md">Prototype</a><a href="docs/SDD.md">As-Built SDD</a></div>
 <div><a href="docs/metrics-explained.md">Metrics Dictionary</a><a href="docs/evaluation.md">Evaluation</a><a href="docs/evaluation-protocol.md">Evaluation Protocol</a><a href="docs/bad-cases.md">Bad Cases</a><a href="docs/release-manifest.md">Release Manifest</a></div></div></section>
-<footer>仅用于合成成年场景与AI产品经理作品集。所有候选科室的医学适用性未经独立审核。本页是静态产品案例，不会向真实Agent发起请求。</footer>
+<footer>医疗导诊小助手 · AI 产品案例</footer>
 </main>
 </body>
 </html>
