@@ -26,6 +26,6 @@ TRIAGE_MODE=local TRIAGE_RETRIEVAL=lexical python -m uvicorn src.api.mvp:app --h
 
 如使用获授权的在线服务，需在启动环境中显式配置 `DEEPSEEK_API_BASE`、`DEEPSEEK_API_KEY`、`DEEPSEEK_MODEL` 及 `TRIAGE_MODE=online`。项目不会自动读取 .env 文件。通过 `/api/health`、`mode` 和 `model_called` 核实真实运行状态。触发固定规则的轮次未必调用模型。
 
-访问 http://127.0.0.1:8000/。本地知识关系为独立合成语料，与在线评测所用知识库不同；本地运行不构成历史在线结果的复现。请勿输入真实患者信息。
+访问 http://127.0.0.1:8000/。本地知识关系为独立合成语料，与在线评测所用知识库不同；本地运行不构成原在线评测的复现。请勿输入真实患者信息。
 
 [交互设计](../docs/prototype.md) · [产品案例](../docs/case-study.md) · [评测报告](../docs/evaluation.md)
