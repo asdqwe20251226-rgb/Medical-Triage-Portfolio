@@ -1,6 +1,5 @@
 # Bad Case 深度复盘｜DP-evidence-05：拒绝无依据推荐，却污染已确认事实
 
-状态：冻结在线证据中的 `DP-evidence-05`；原自动 verdict 为 PASS。本页是对同一条在线轨迹的内部非临床产品复盘，不是已修复报告，亦不改变原 verdict。结构对应 ReliableRetail 的 [HF-07 深度复盘](https://github.com/asdqwe20251226-rgb/ReliableRetail-Portfolio/blob/main/docs/evaluation/hf07_review.md)。
 
 ## 1. 用户到底要完成什么
 
