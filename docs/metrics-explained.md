@@ -70,3 +70,9 @@
 ## 6. 证据入口
 
 [线上84条综合报告](evaluation.md) · [冻结测试集](../evaluation/cases.jsonl) · [84条逐例审查](../evaluation/case-review.csv) · [指标JSON](../evaluation/metrics.json) · [评测协议](evaluation-protocol.md) · [代表性Bad Case](bad-cases.md) · [发布清单](release-manifest.md)。
+
+## 7. 最终交付口径（2026-11-24）
+
+2026-11-24 最终选型：保留 V3 作为唯一交付与演示版本。V4 曾恢复 BGE ONNX 语义检索、混合召回、LangGraph 多节点、LangChain 结构化理解及事实账本；本地84条同口径回归通过数34→34、总轮次225→132、6条FAIL转PENDING，未证明任务完成改善。用户报告随后在线表现更差，决定不采纳 V4；本次未取得该在线对照原始清单与数值，故仅记录决策，不公布未经核验的具体分数。保持原V3历史在线指标、产品定义与用例不变。V4作为研发探索保留在[Draft PR #14](https://github.com/asdqwe20251226-rgb/Medical-Triage-MVP/pull/14)，不合并至作品集，不启动V5。
+
+保留历史在线可判32/76=42.11%、评分覆盖76/84=90.48%、全量PASS下界32/84=38.10%。后两项是原计数的直接换算，不是重新评分。[V4探索与决策](iteration-roadmap.md)。

@@ -93,7 +93,11 @@ To-Be（设计）：自然语言表达 → 规则识别不支持的操作与预�
 | V3 事实状态 | 增加主体、否定、时间更正及原话投影，保持规则前置 | [SDD 事实投影](SDD.md#43-事实投影和模型辅助) |
 | 动态任务验收 | 从工程规则测试转向84条多轮产品任务 | [冻结协议](evaluation-protocol.md)、[在线结果](evaluation.md) |
 | 逐例复核 | 拆分事实、交互、知识适用性和评分器问题；原32/76保持 | [指标字典](metrics-explained.md)、[逐例审查](../evaluation/case-review.csv) |
-| 下一版本 | P0事实准入、跨轮保留与人群适用；P1澄清和混合诉求 | [需求追溯](PRD.md#21-需求追溯与当前验收)、[DP-evidence-05](bad-case-deep-dive.md) |
+| 未来优化（不实施） | P0事实准入、跨轮保留与人群适用；P1澄清和混合诉求 | [需求追溯](PRD.md#21-需求追溯与当前验收)、[DP-evidence-05](bad-case-deep-dive.md) |
+
+2026-11-24 最终选型：保留 V3 作为唯一交付与演示版本。V4 曾恢复 BGE ONNX 语义检索、混合召回、LangGraph 多节点、LangChain 结构化理解及事实账本；本地84条同口径回归通过数34→34、总轮次225→132、6条FAIL转PENDING，未证明任务完成改善。用户报告随后在线表现更差，决定不采纳 V4；本次未取得该在线对照原始清单与数值，故仅记录决策，不公布未经核验的具体分数。保持原V3历史在线指标、产品定义与用例不变。V4作为研发探索保留在[Draft PR #14](https://github.com/asdqwe20251226-rgb/Medical-Triage-MVP/pull/14)，不合并至作品集，不启动V5。
+
+[版本选型及后续验收路线](iteration-roadmap.md)。
 
 ## 08｜个人职责与交付
 
