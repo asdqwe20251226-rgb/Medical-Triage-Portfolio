@@ -10,12 +10,11 @@
 | 资源 | 类型与状态 | 适合展示的内容 |
 | --- | --- | --- |
 | [桌面预约边界](screenshots/desktop-booking.png) | 真实 Vue 合成场景截图 | 拒绝真实代约与聊天界面 |
-| [桌面风险提示](screenshots/desktop-risk.png) | 历史V3本地浏览器验收 | 固定风险规则的提示状态，不是临床敏感度 |
+| [桌面风险提示](screenshots/desktop-risk.png) | 历史V3本地浏览器验收 | 预设风险提示 |
 | [移动风险提示](screenshots/mobile-risk.png) | 历史V3本地浏览器验收 | 移动端界面 |
 | [离线HTML原型](prototype/index.html) | 固定剧本，可本地点击 | 产品状态与交互设计，不会调用模型 |
 | [Vue/FastAPI运行说明](../README.md) | 可运行源码，需本地环境 | 受控Agent实际接口，默认规则模式 |
 | 在线V3演示视频 | 尚无验证可用的公开URL | 完成脱敏上传与访问检查后再补 |
-| [Figma旧文件](https://www.figma.com/design/dApACez4BD97ydU9H2W85x) | 已建立文件，画板与交互未完成 | 不作为已完成的设计原型 |
 
 本地演示使用独立合成语料，历史评测资料另行归档。
 
@@ -61,6 +60,6 @@ TRIAGE_MODE=local TRIAGE_RETRIEVAL=lexical python -m uvicorn src.api.mvp:app --h
 
 ## 4. 录屏检查与访问权限
 
-录屏只展示合成输入，避免泄漏API Key、私有服务端点、路径或未公开原始Trace。字幕注明真实系统/离线原型、本地或在线模式，不用固定动画冒充AI答复。公开视频链接必须经所有者上传、脱敏并通过无痕窗口验证后才写入README。旧的5秒验收视频不是已核实的正式演示。
+录屏使用合成案例，注明运行模式；上传前检查密钥、私有端点和原始 Trace，发布后验证访问权限。
 
 [原型状态说明](../docs/prototype.md) · [产品案例](../docs/case-study.md) · [发布清单](../docs/release-manifest.md)。
