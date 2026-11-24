@@ -114,12 +114,12 @@ TRIAGE_MODE=local TRIAGE_RETRIEVAL=lexical python -m uvicorn src.api.mvp:app --h
 python -m unittest discover -s tests -v
 ```
 
-这些是已提供的命令，不代表本次文档整理重新执行过端到端在线评测。实际执行条件与结果须以操作者本地日志为准。浏览器访问 `http://127.0.0.1:8000/`，检查 `/api/health`。
+本地运行与在线评测的知识数据不同，不构成同条件复现。浏览器访问 `http://127.0.0.1:8000/`，检查 `/api/health`。
 
-## 8. 来源、发布与未来技术改进
+## 8. 工程来源与适用范围
 
-项目采用原 [ywjzs/Medical](https://github.com/ywjzs/Medical) 的部分源码/知识关系设计，原上游关系内容及代码的再分发许可需确认。新作品集目前为私有仓库，不含真实医学关系备份；不得凭空声明全仓 MIT 或可公开发布。未上传真实患者数据、密钥、后台完整模型响应或未经处理的运行 Trace。
+项目采用原 [ywjzs/Medical](https://github.com/ywjzs/Medical) 的部分源码/知识关系设计，原上游关系内容及代码的再分发许可需确认。演示仓库不含原医学关系数据；上游许可和数据授权尚需核验。未上传真实患者数据、密钥、后台完整模型响应或未经处理的运行 Trace。
 
-将 P0 事实污染、跨轮丢失及年龄适用性问题，P1 澄清回路、模拟器与混合任务承接列为后续方向，均未实施。医学专业审查、独立产品 Gold 和生产权限/隐私合规测试依然未完成。
+技术限制及改进优先级见[评测报告](evaluation.md)与[改进路线](iteration-roadmap.md)。
 
 [Case Study](case-study.md) · [PRD](PRD.md) · [在线评测](evaluation.md) · [评测协议](evaluation-protocol.md) · [演示](../demo/README.md)。

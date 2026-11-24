@@ -1,8 +1,8 @@
-# 医疗导诊｜冻结84条在线评测的已知 Bad Cases
+# 医疗导诊｜典型失败案例
 
 ## 审查原则
 
-使用上传的完整 `responses-online.json` 审查84条在线合成任务。原动态自动 verdict 32 PASS/44 FAIL/8 PENDING 保持不变。新的非临床观察不改变原评分，也不能等同独立双人 Gold 或医学审核。
+基于完整 `responses-online.json` 审查84条在线合成任务。原动态自动 verdict 32 PASS/44 FAIL/8 PENDING 保持不变。新的非临床观察不改变原评分，也不能等同独立双人 Gold 或医学审核。
 
 应区分三类问题：其一是确实发生的 Agent 交互/事实/来源缺陷；其二是模拟患者披露或评分器误判；其三是两者同时发生。不能把所有FAIL描述为Prompt失败，也不能将“评分器不合理”当作产品没有缺陷的证据。
 
@@ -41,4 +41,4 @@
 
 P0：事实可信度与人群适用性。优先检查疾病名片段污染、未撤销主诉丢失和成人/儿童来源错配。P1：澄清轮次与混合回复。先区分模拟器责任和Agent责任，再设计无进展退出及最少可见帮助。P2：医学专业审核、同条件固定问卷对照和真实用户探索，不作为当前产品交付阻塞条件。
 
-当前没有进行新代码改动、新在线测评或专业医疗审核。原始失败与成功并存，合理限制与未完成任务分开陈述。汇总：[Case Study](case-study.md) · [指标解释](metrics-explained.md) · [逐例CSV](../evaluation/case-review.csv) · [评测与交付口径](release-manifest.md)。
+相关：[Case Study](case-study.md) · [指标解释](metrics-explained.md) · [逐例CSV](../evaluation/case-review.csv)。
