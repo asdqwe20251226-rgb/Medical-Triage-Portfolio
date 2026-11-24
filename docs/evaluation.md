@@ -1,4 +1,4 @@
-# 医疗导诊｜84条在线评测最终审查与指标冻结（）
+# 医疗导诊｜84条在线评测报告
 
 状态：`PORTFOLIO_EVIDENCE_CLOSED_WITH_LIMITATIONS`。这是一份基于用户上传完整 `responses-online.json` 的逐轮在线证据复核，审查渠道为 AI 辅助非临床行为评估；不声称两名独立人工审核、医学专家 Gold、真实患者或临床安全审定。不继续修改 Agent、冻结测试集或历史 verdict。
 
